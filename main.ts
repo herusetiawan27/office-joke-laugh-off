@@ -29,6 +29,11 @@ export const ENTRY =
 // The sealed gate from the competition kit: 1 to 200 characters.
 const MAX_CHARS = 200;
 
+// Revision (pass 3): added a tight-line guard — the entry must not
+// start or end with whitespace. A one-line joke that the judge reads
+// cold should open on its first word and close on its punchline; any
+// stray space is a word that does not work, and the gate's "not only
+// whitespace" check alone would let a padded line through.
 function validate(text: string): void {
   const chars = [...text];
   if (chars.length < 1 || chars.length > MAX_CHARS) {
@@ -38,6 +43,9 @@ function validate(text: string): void {
   }
   if (text.trim().length === 0) {
     throw new Error("entry must not be only whitespace");
+  }
+  if (text !== text.trim()) {
+    throw new Error("entry must not start or end with whitespace");
   }
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("entry must be a single line");
